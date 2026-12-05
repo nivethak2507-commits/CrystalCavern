@@ -254,7 +254,7 @@
       hudLives.appendChild(span);
     }
 
-    hudCrystals.textContent = `${world.crystalsCollected} / ${world.requiredCrystals}`;
+    hudCrystals.textContent = `${Number(world.crystalsCollected).toLocaleString()} / ${Number(world.requiredCrystals).toLocaleString()}`;
     hudScore.textContent = Number(world.score).toLocaleString();
     hudTimer.textContent = formatTime(world.elapsed);
 
