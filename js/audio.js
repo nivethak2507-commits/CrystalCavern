@@ -123,3 +123,11 @@
 
   global.CrystalAudio = new SoundEngine();
 })(window);
+
+// Ensure audio context starts only after user interaction.
+function resumeAudioContext(context) {
+    if (context && context.state === 'suspended') {
+        return context.resume();
+    }
+    return Promise.resolve();
+}
