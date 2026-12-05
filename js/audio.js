@@ -131,3 +131,7 @@ function resumeAudioContext(context) {
     }
     return Promise.resolve();
 }
+// Keep audio volume within the supported range.
+function clampAudioVolume(volume) {
+    return Math.max(0, Math.min(1, Number(volume) || 0));
+}
