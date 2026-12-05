@@ -247,7 +247,7 @@
 
     // Lives icons
     hudLives.innerHTML = '';
-    for (let i = 0; i < world.maxLives; i++) {
+    for (let i = 0; i < Math.max(0, world.maxLives); i++) {
       const span = document.createElement('span');
       span.className = `heart-icon ${i < world.lives ? 'alive' : 'lost'}`;
       span.textContent = '♥';
