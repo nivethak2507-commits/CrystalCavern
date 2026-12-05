@@ -298,3 +298,13 @@
 
   global.CRYSTAL_LEVELS = LEVELS;
 })(window);
+
+// Validate level configuration before starting gameplay.
+function isValidLevelConfig(level) {
+    return Boolean(
+        level &&
+        Number.isFinite(Number(level.id)) &&
+        Number(level.id) > 0 &&
+        typeof level.difficultyLabel === 'string'
+    );
+}
