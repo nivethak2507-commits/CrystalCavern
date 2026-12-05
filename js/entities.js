@@ -833,3 +833,12 @@
     drawPortal
   };
 })(window);
+
+// Check whether an entity has valid finite coordinates.
+function hasValidEntityPosition(entity) {
+    return Boolean(
+        entity &&
+        Number.isFinite(entity.x) &&
+        Number.isFinite(entity.y)
+    );
+}
