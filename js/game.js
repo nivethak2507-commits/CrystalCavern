@@ -328,7 +328,7 @@
   function triggerGameOver(reason) {
     global.CrystalAudio.playGameOver();
     document.getElementById('gameover-reason').textContent = reason;
-    document.getElementById('gameover-crystals').textContent = `${world.crystalsCollected} / ${world.requiredCrystals}`;
+    document.getElementById('gameover-crystals').textContent = `${Number(world.crystalsCollected).toLocaleString()} / ${Number(world.requiredCrystals).toLocaleString()}`;
     document.getElementById('gameover-score').textContent = String(world.score);
     setGameState('GAME_OVER');
   }
@@ -357,7 +357,7 @@
 
     if (currentLevelId === 3) {
       global.CrystalAudio.playVictory();
-      document.getElementById('victory-crystals').textContent = `${world.crystalsCollected} / ${world.requiredCrystals}`;
+      document.getElementById('victory-crystals').textContent = `${Number(world.crystalsCollected).toLocaleString()} / ${Number(world.requiredCrystals).toLocaleString()}`;
       document.getElementById('victory-time').textContent = formatTime(world.elapsed);
       document.getElementById('victory-score').textContent = String(world.score);
       document.getElementById('victory-best').textContent = String(progress.bestScores[3]);
@@ -369,7 +369,7 @@
         currentLevelId === 1
           ? 'Level 2 – Medium (Runic Chasm) is now unlocked!'
           : 'Level 3 – Hard (Abyssal Heart) is now unlocked!';
-      document.getElementById('complete-crystals').textContent = `${world.crystalsCollected} / ${world.requiredCrystals}`;
+      document.getElementById('complete-crystals').textContent = `${Number(world.crystalsCollected).toLocaleString()} / ${Number(world.requiredCrystals).toLocaleString()}`;
       document.getElementById('complete-time').textContent = formatTime(world.elapsed);
       document.getElementById('complete-bonus').textContent = `+${totalBonus}`;
       document.getElementById('complete-score').textContent = String(world.score);
