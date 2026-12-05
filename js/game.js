@@ -256,7 +256,7 @@
 
     hudCrystals.textContent = `${Number(world.crystalsCollected).toLocaleString()} / ${Number(world.requiredCrystals).toLocaleString()}`;
     hudScore.textContent = Number(world.score).toLocaleString();
-    hudTimer.textContent = formatTime(world.elapsed);
+    hudTimer.textContent = formatTime(Math.max(0, world.elapsed));
 
     if (tpl.energy.enabled) {
       const pct = Math.max(0, Math.min(100, (world.energy / tpl.energy.max) * 100));
