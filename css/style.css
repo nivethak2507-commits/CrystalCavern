@@ -699,3 +699,11 @@ img {
     outline: 3px solid #7de8ff;
     outline-offset: 3px;
 }
+/* Improve button interaction feedback */
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: scale(0.98);
+}
