@@ -255,7 +255,7 @@
     }
 
     hudCrystals.textContent = `${world.crystalsCollected} / ${world.requiredCrystals}`;
-    hudScore.textContent = String(world.score);
+    hudScore.textContent = Number(world.score).toLocaleString();
     hudTimer.textContent = formatTime(world.elapsed);
 
     if (tpl.energy.enabled) {
