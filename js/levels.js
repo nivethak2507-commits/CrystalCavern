@@ -308,3 +308,8 @@ function isValidLevelConfig(level) {
         typeof level.difficultyLabel === 'string'
     );
 }
+// Return a safe crystal requirement for a level.
+function getRequiredCrystalCount(level) {
+    const count = Number(level?.requiredCrystals);
+    return Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+}
