@@ -693,3 +693,9 @@ img {
     max-width: 100%;
     height: auto;
 }
+
+/* Visible keyboard focus for accessible navigation */
+:focus-visible {
+    outline: 3px solid #7de8ff;
+    outline-offset: 3px;
+}
