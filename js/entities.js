@@ -842,3 +842,7 @@ function hasValidEntityPosition(entity) {
         Number.isFinite(entity.y)
     );
 }
+// Check whether an entity property contains a valid number.
+function isValidEntityNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+}
