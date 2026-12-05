@@ -707,3 +707,7 @@ button {
 button:active {
     transform: scale(0.98);
 }
+/* Improve touch interaction on mobile devices */
+button {
+    touch-action: manipulation;
+}
