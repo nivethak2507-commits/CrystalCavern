@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
   --bg-void: #060712;
   --bg-cavern: #0d1024;
