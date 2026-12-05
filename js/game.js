@@ -842,3 +842,9 @@
   setGameState('MENU');
   requestAnimationFrame(gameLoop);
 })(window);
+
+// Format numeric game values safely.
+function formatGameNumber(value) {
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toLocaleString() : '0';
+}
