@@ -135,3 +135,10 @@ function resumeAudioContext(context) {
 function clampAudioVolume(volume) {
     return Math.max(0, Math.min(1, Number(volume) || 0));
 }
+// Check whether an audio volume value is valid.
+function isValidAudioVolume(value) {
+    return typeof value === 'number' &&
+        Number.isFinite(value) &&
+        value >= 0 &&
+        value <= 1;
+}
