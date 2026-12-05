@@ -259,7 +259,7 @@
     hudTimer.textContent = formatTime(Math.max(0, world.elapsed));
 
     if (tpl.energy.enabled) {
-      const pct = Math.max(0, Math.min(100, (world.energy / tpl.energy.max) * 100));
+      const pct = tpl.energy.max > 0 ? Math.max(0, Math.min(100, (world.energy / tpl.energy.max) * 100)) : 0;
       hudEnergyFill.style.width = `${pct.toFixed(1)}%`;
       hudEnergyFill.classList.toggle('low', pct < 25);
       hudEnergyText.textContent = `${Math.ceil(pct)}%`;
