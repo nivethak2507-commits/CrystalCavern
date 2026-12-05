@@ -687,3 +687,9 @@ kbd {
   color: var(--text-muted);
   padding: 2px 0;
 }
+
+/* Keep image scaling smooth across screen sizes */
+img {
+    max-width: 100%;
+    height: auto;
+}
