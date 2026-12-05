@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0432: Crystal Cavern</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-shell">
+      <!-- Top HUD (visible during gameplay) -->
+      <header id="hud" class="hud hidden" aria-label="Game HUD">
+        <div class="hud-group">
+          <div class="hud-pill level-badge">
+            <span class="hud-label">LEVEL</span>
+            <span id="hud-level" class="hud-value">1 - EASY</span>
+          </div>
+          <div class="hud-pill lives-pill" title="Lives Remaining">
+            <span class="hud-label">LIVES</span>
+            <div id="hud-lives" class="lives-icons" aria-live="polite"></div>
+          </div>
+          <div class="hud-pill crystals-pill" title="Crystals Collected">
+            <span class="crystal-gem-icon" aria-hidden="true">◆</span>
+            <span class="hud-label">CRYSTALS</span>
+            <span id="hud-crystals" class="hud-value">0 / 5</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div id="hud-energy-wrap" class="hud-pill energy-pill">
+            <span class="hud-label">AETHER</span>
+            <div class="energy-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="hud-energy-fill" class="energy-bar-fill"></div>
+            </div>
+            <span id="hud-energy-text" class="hud-value energy-num">∞</span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-pill">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">TIME</span>
+            <span id="hud-timer" class="hud-value">00:00</span>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-hud-pause" class="icon-btn" type="button" title="Pause / Resume (P)">⏸</button>
+            <button id="btn-hud-restart" class="icon-btn" type="button" title="Restart Level (R)">↻</button>
+            <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Viewport -->
+      <main id="viewport-wrap">
+        <canvas id="game-canvas" width="1080" height="600"></canvas>
+
+        <!-- Contextual In-Game Banner / Tutorial -->
+        <div id="hud-banner" class="hud-banner hidden" aria-live="polite"></div>
+
+        <!-- START SCREEN / MAIN MENU -->
+        <section id="screen-menu" class="overlay-screen">
+          <div class="panel menu-panel">
+            <div class="code-tag">G0432 • FANTASY PLATFORMER</div>
+            <h1 class="game-title">CRYSTAL CAVERN</h1>
+            <p class="game-subtitle">
+              Venture into the glowing abyss, gather enchanted crystals, activate ancient rune switches, and escape unstable rockfalls.
+            </p>
+
+            <div class="menu-stats-row">
+              <div class="mini-stat">
+                <span class="mini-stat-label">BEST SCORE</span>
+                <span id="menu-best-score" class="mini-stat-value">0</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">LEVELS UNLOCKED</span>
+                <span id="menu-unlocked-count" class="mini-stat-value">1 / 3</span>
+              </div>
+            </div>
+
+            <div class="menu-buttons">
+              <button id="btn-play-now" class="btn btn-primary btn-lg" type="button">
+                ▶ Start Adventure
+              </button>
+              <button id="btn-open-levels" class="btn btn-secondary btn-lg" type="button">
+                ◆ Level Selection
+              </button>
+              <button id="btn-menu-mute" class="btn btn-ghost" type="button">
+                🔊 Sound: ON
+              </button>
+            </div>
+
+            <div class="controls-card">
+              <h3>Controls</h3>
+              <div class="controls-grid">
+                <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move</div>
+                <div><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> Jump</div>
+                <div><kbd>E</kbd> Activate Switch</div>
+                <div><kbd>P</kbd> Pause &nbsp;•&nbsp; <kbd>R</kbd> Restart</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEVEL SELECTION SCREEN -->
+        <section id="screen-levels" class="overlay-screen hidden">
+          <div class="panel levels-panel">
+            <div class="panel-header">
+              <div>
+                <div class="code-tag">CHOOSE YOUR DESCENT</div>
+                <h2>Level Selection</h2>
+              </div>
+              <button id="btn-levels-back" class="btn btn-ghost" type="button">← Main Menu</button>
+            </div>
+
+            <div class="level-cards">
+              <button id="btn-level-1" class="level-card" data-level="1" type="button">
+                <div class="level-card-top">
+                  <span class="diff-badge diff-easy">EASY</span>
+                  <span id="badge-level-1" class="lock-badge unlocked">UNLOCKED</span>
+                </div>
+                <h3>Easy – Level 1</h3>
+                <p class="level-name">Whispering Grotto</p>
+                <ul class="level-meta">
+                  <li>◆ Collect 5 Crystals</li>
+                  <li>♥ 3 Lives • Steady Aether</li>
+                  <li>🪨 Gentle, slow obstacles</li>
+                </ul>
+                <div class="level-card-footer">
+                  <span id="best-level-1" class="best-tag">Best: —</span>
+                  <span class="play-cta">Play →</span>
+                </div>
+              </button>
+
+              <button id="btn-level-2" class="level-card" data-level="2" type="button">
+                <div class="level-card-top">
+                  <span class="diff-badge diff-medium">MEDIUM</span>
+                  <span id="badge-level-2" class="lock-badge locked">🔒 LOCKED</span>
+                </div>
+                <h3>Medium – Level 2</h3>
+                <p class="level-name">Runic Chasm</p>
+                <ul class="level-meta">
+                  <li>◆ Collect 10 Crystals</li>
+                  <li>♥ 3 Lives • Aether Energy Drain</li>
+                  <li>⚡ Rune switches &amp; crumbling ledges</li>
+                </ul>
+                <div class="level-card-footer">
+                  <span id="best-level-2" class="best-tag">Best: —</span>
+                  <span class="play-cta">Play →</span>
+                </div>
+              </button>
+
+              <button id="btn-level-3" class="level-card" data-level="3" type="button">
+                <div class="level-card-top">
+                  <span class="diff-badge diff-hard">HARD</span>
+                  <span id="badge-level-3" class="lock-badge locked">🔒 LOCKED</span>
+                </div>
+                <h3>Hard – Level 3</h3>
+                <p class="level-name">Abyssal Heart</p>
+                <ul class="level-meta">
+                  <li>◆ Collect 15 Crystals</li>
+                  <li>♥ 2 Lives • Strict Aether Limit</li>
+                  <li>☄ Falling stalactites &amp; multi-gates</li>
+                </ul>
+                <div class="level-card-footer">
+                  <span id="best-level-3" class="best-tag">Best: —</span>
+                  <span class="play-cta">Play →</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="levels-footer">
+              <span class="hint-text">Complete each cavern to unlock the next depth.</span>
+              <button id="btn-reset-progress" class="btn btn-danger-ghost" type="button">Reset Progress</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAUSE SCREEN -->
+        <section id="screen-pause" class="overlay-screen hidden">
+          <div class="panel modal-panel">
+            <div class="code-tag">GAME PAUSED</div>
+            <h2>Cavern Suspended</h2>
+            <p class="modal-sub">Catch your breath before pressing deeper into the dark.</p>
+            <div class="modal-buttons">
+              <button id="btn-pause-resume" class="btn btn-primary" type="button">▶ Resume (P)</button>
+              <button id="btn-pause-restart" class="btn btn-secondary" type="button">↻ Restart Level (R)</button>
+              <button id="btn-pause-levels" class="btn btn-ghost" type="button">◆ Level Select</button>
+              <button id="btn-pause-menu" class="btn btn-ghost" type="button">⌂ Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEVEL COMPLETE SCREEN -->
+        <section id="screen-complete" class="overlay-screen hidden">
+          <div class="panel modal-panel">
+            <div class="code-tag success-tag">CAVERN CLEARED</div>
+            <h2 id="complete-title">Level 1 Complete!</h2>
+            <p id="complete-unlock-msg" class="unlock-banner">Level 2 – Medium is now unlocked!</p>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">CRYSTALS</span>
+                <span id="complete-crystals" class="stat-val">5 / 5</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">TIME</span>
+                <span id="complete-time" class="stat-val">00:32</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">CLEAR BONUS</span>
+                <span id="complete-bonus" class="stat-val">+300</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">TOTAL SCORE</span>
+                <span id="complete-score" class="stat-val accent">1250</span>
+              </div>
+            </div>
+
+            <div class="modal-buttons">
+              <button id="btn-complete-next" class="btn btn-primary" type="button">Next Level →</button>
+              <button id="btn-complete-replay" class="btn btn-secondary" type="button">↻ Replay Level</button>
+              <button id="btn-complete-levels" class="btn btn-ghost" type="button">◆ Level Select</button>
+              <button id="btn-complete-menu" class="btn btn-ghost" type="button">⌂ Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME OVER SCREEN -->
+        <section id="screen-gameover" class="overlay-screen hidden">
+          <div class="panel modal-panel danger-panel">
+            <div class="code-tag danger-tag">EXPEDITION FAILED</div>
+            <h2>Game Over</h2>
+            <p id="gameover-reason" class="modal-sub">You lost all your lives in the cavern.</p>
+
+            <div class="stats-grid two-col">
+              <div class="stat-box">
+                <span class="stat-label">CRYSTALS</span>
+                <span id="gameover-crystals" class="stat-val">0 / 5</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">SCORE</span>
+                <span id="gameover-score" class="stat-val">0</span>
+              </div>
+            </div>
+
+            <div class="modal-buttons">
+              <button id="btn-gameover-restart" class="btn btn-primary" type="button">↻ Restart Level (R)</button>
+              <button id="btn-gameover-levels" class="btn btn-secondary" type="button">◆ Level Select</button>
+              <button id="btn-gameover-menu" class="btn btn-ghost" type="button">⌂ Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VICTORY SCREEN (LEVEL 3 COMPLETED) -->
+        <section id="screen-victory" class="overlay-screen hidden">
+          <div class="panel modal-panel victory-panel">
+            <div class="code-tag victory-tag">ALL CAVERNS CONQUERED</div>
+            <h2>Victory!</h2>
+            <p class="modal-sub">
+              You mastered all three depths of Crystal Cavern and escaped with the Abyssal Heart crystals!
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">FINAL CRYSTALS</span>
+                <span id="victory-crystals" class="stat-val">15 / 15</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">CLEAR TIME</span>
+                <span id="victory-time" class="stat-val">01:18</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">LEVEL 3 SCORE</span>
+                <span id="victory-score" class="stat-val accent">3200</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">BEST RECORD</span>
+                <span id="victory-best" class="stat-val">3200</span>
+              </div>
+            </div>
+
+            <div class="modal-buttons">
+              <button id="btn-victory-replay" class="btn btn-primary" type="button">↻ Replay Level 3</button>
+              <button id="btn-victory-levels" class="btn btn-secondary" type="button">◆ Level Select</button>
+              <button id="btn-victory-menu" class="btn btn-ghost" type="button">⌂ Main Menu</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Subtle bottom control bar during gameplay -->
+      <footer id="footer-controls" class="footer-controls hidden">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move</span>
+        <span><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> Jump</span>
+        <span><kbd>E</kbd> Switch</span>
+        <span><kbd>P</kbd> Pause</span>
+        <span><kbd>R</kbd> Restart</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
